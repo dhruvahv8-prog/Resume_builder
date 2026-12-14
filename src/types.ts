@@ -1,0 +1,7 @@
+export type Education = {id:string; institution:string; degree:string; field:string; start:string; end:string; score:string; details:string};
+export type Experience = {id:string; company:string; role:string; type:string; location:string; start:string; end:string; details:string};
+export type Project = {id:string; name:string; role:string; duration:string; technologies:string; description:string; link:string};
+export type Credential = {id:string; name:string; issuer:string; date:string; url:string};
+export type ResumeData = {id:string; title:string; name:string; headline:string; email:string; phone:string; location:string; linkedin:string; github:string; portfolio:string; website:string; summary:string; profileType:string; education:Education[]; experience:Experience[]; projects:Project[]; skills:string; certifications:Credential[]; achievements:string; activities:string; sectionOrder:string[]; hiddenSections:string[]; accent:string; font:string};
+const id=()=>crypto.randomUUID();
+export const createResume=():ResumeData=>({id:id(),title:'Untitled resume',name:'',headline:'',email:'',phone:'',location:'',linkedin:'',github:'',portfolio:'',website:'',summary:'',profileType:'Student / Fresher',education:[{id:id(),institution:'',degree:'',field:'',start:'',end:'',score:'',details:''}],experience:[],projects:[],skills:'',certifications:[],achievements:'',activities:'',sectionOrder:['summary','experience','projects','education','skills','certifications','achievements','activities'],hiddenSections:[],accent:'#315cce',font:'Inter',});
